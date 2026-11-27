@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>確かめ続ける触診 アンケート</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f7faf7;--card:#fff;--ink:#1f2937;--sub:#5b6472;--line:#dfe7df;--acc:#15803d;--acc2:#dcfce7;--warn:#fef9c3}
+@media(prefers-color-scheme:dark){:root{--bg:#10150f;--card:#171e16;--ink:#e8eee7;--sub:#a3afa1;--line:#2a3628;--acc:#4ade80;--acc2:#16301e;--warn:#3a3512}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 -apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 90px}
+h1{font-size:1.55rem;line-height:1.5;margin:.4em 0 .2em}
+h2{font-size:1.25rem;margin:2.2em 0 .6em;padding-left:.6em;border-left:5px solid var(--acc);line-height:1.5}
+h3{font-size:1.05rem;margin:1.6em 0 .4em}
+p{margin:.9em 0}
+.lead{color:var(--sub);font-size:.95rem;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.try{background:var(--acc2);border-color:transparent}
+.try ol{margin:.4em 0;padding-left:1.4em}.try li{margin:.5em 0}
+.quote{border-left:4px solid var(--line);padding:.2em 0 .2em 1em;margin:.6em 0;color:var(--sub)}
+.note{background:var(--warn);border-radius:10px;padding:10px 14px;font-size:.92rem;line-height:1.8;margin:14px 0}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:1.05rem;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+@media(prefers-color-scheme:dark){.btn{color:#06210f}}
+.btn.sub{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.cta{text-align:center;margin:28px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;line-height:1.6}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.75;margin:.6em 0}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--acc2)}td:first-child{white-space:nowrap;font-weight:700}
+.fix{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;text-align:center;z-index:5}
+.fix .btn{padding:11px 26px;font-size:1rem}
+footer{color:var(--sub);font-size:.85rem;margin-top:40px;line-height:1.8}
+a{color:var(--acc)}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .t{font-weight:700;line-height:1.7;margin:0 0 6px}
+.q .n{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;font-size:.8rem;padding:0 9px;margin-right:6px}
+@media(prefers-color-scheme:dark){.q .n{color:#06210f}}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-radius:10px;cursor:pointer;line-height:1.6;font-size:1rem}
+.opt:hover{background:var(--acc2)}
+.opt input{margin-top:.35em;width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.opt.on{background:var(--acc2)}
+textarea{width:100%;min-height:110px;font:inherit;font-size:1rem;line-height:1.7;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.hint{color:var(--sub);font-size:.9rem;line-height:1.7;margin:.2em 0 .6em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#err{color:#b91c1c;font-weight:700;margin:10px 0;min-height:1.4em}
+.clr{font-size:.85rem;color:var(--sub);background:none;border:0;text-decoration:underline;cursor:pointer;padding:2px 8px}
+#done{display:none;text-align:center;padding:30px 0}
+</style></head><body><div class="wrap">
+<p class="lead"><a href="index.html">← 文章にもどる</a></p>
+<h1>アンケート</h1>
+<p class="lead">練習を試したあとに、答えてください。<b>どの質問も、答えたいところだけで大丈夫です。</b>お名前・連絡先は聞きません。</p>
+<div class="note">練習をまだ試していない方は、先に<a href="index.html#try">「一つの練習」</a>を読んで、試してみてください。</div>
+
+<form id="f" autocomplete="off" novalidate>
+<div class="hp"><label>この欄は空のままにしてください<input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
+
+<h2>1．練習について</h2>
+<div id="qs"></div>
+
+<h2>2．どう確かめましたか</h2>
+<div class="q"><p class="t">何を変えて、試しましたか。（いくつでも）</p><div id="cond"></div></div>
+<div class="q"><p class="t"><span class="n">6</span>何を感じ、どう確かめましたか。</p>
+<p class="hint">その時の言葉で、書いてください。<b>選択肢に当てはまらないことも、そのまま書いてください。</b></p>
+<textarea id="c6" maxlength="2000" placeholder="例：この方向では抵抗を強く感じた／イメージすると指に力が入った／違いは分からなかった"></textarea></div>
+<div class="q"><p class="t"><span class="n">7</span>予想していなかったこと、人とは違うかもしれないと思ったことが、あれば書いてください。</p>
+<textarea id="c7" maxlength="2000"></textarea></div>
+
+<h2>3．説明について</h2>
+<div class="q"><p class="t"><span class="n">8</span>文章を読んだだけで、手順を試せましたか。</p><div id="expl"></div>
+<p class="hint" style="margin-top:10px">わかりにくかったところが、あれば書いてください。</p>
+<textarea id="c8" maxlength="2000" style="min-height:80px"></textarea></div>
+
+<h2>4．あなたについて（任意）</h2>
+<div class="q"><p class="t">あてはまるものを、選んでください。</p><div id="role"></div></div>
+
+<h2>5．回答の紹介について</h2>
+<div class="q"><p class="t">いただいた文章（自由記述）を、紹介してもよいですか。</p>
+<p class="hint">全体の傾向のまとめや、今後の説明の改善、ページや、Kindleの本での紹介に使うことがあります。紹介するときは、お名前などは載せません。誤字の訂正や、個人が特定されそうな部分の削除をすることがあります。選ばなかった場合は「紹介しない」として扱います。</p>
+<div id="cons"></div></div>
+<div class="note">自由記述には、<b>患者さんなど、ほかの人のお名前や、個人が特定される情報は書かないでください。</b></div>
+
+<div id="err" role="alert"></div>
+<div class="cta"><button type="submit" class="btn" id="go">送信する</button></div>
+</form>
+
+<div id="done">
+<h1 style="font-size:1.4rem">ありがとうございました</h1>
+<p>いただいた言葉は、次の問いを考える手がかりにします。</p>
+<p class="hint">条件を変えて、もう一度試したときは、もう一度送ってもらえると嬉しいです。</p>
+<p><button class="btn sub" id="again" type="button">もう一度、答える</button></p>
+<p><a href="index.html">← 文章にもどる</a></p>
+</div>
+</div>
+<script src="config.js"></script>
+<script>
+var D={"QS": [["q1", "触れる直前で止め、位置を保てたと思いますか。", ["保てた", "動いた・触れた", "判断できない", "実施していない"]], ["q2", "軽く触れた状態で、接触の強さを保てたと思いますか。", ["保てた", "変わった", "判断できない", "実施していない"]], ["q3", "円をイメージすると、接触の強さはどうなりましたか。", ["同じだったと思う", "変わったと感じた", "判断できない", "実施していない"]], ["q4", "イメージの前後で、感じ方に違いがありましたか。", ["はっきりあった", "少しあった", "感じなかった", "判断できない", "実施していない"]], ["q5", "同じ手順で試し直すと、どうでしたか。", ["同じように感じた", "違った", "どちらも違いを感じなかった", "比較できない", "実施していない"]]], "COND": ["触れる場所", "圧（強さ）", "速さ", "方向", "イメージの内容（円の大きさ・描き方など）", "何も変えていない", "その他"], "EXPL": ["説明だけで、できた", "ほぼできた", "途中で迷った", "説明だけでは、できなかった"], "ROLE": ["施術者・医療従事者", "運動・身体の指導者", "一般の方", "その他", "答えない"], "CONS": ["匿名で、紹介してもよい", "紹介しないでほしい（集計にだけ使う）"]};
+var START=Date.now(), BUSY=false;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function radios(name,arr){return arr.map(function(t,i){return '<label class="opt"><input type="radio" name="'+name+'" value="'+i+'"><span>'+esc(t)+'</span></label>'}).join('')}
+function checks(name,arr){return arr.map(function(t,i){return '<label class="opt"><input type="checkbox" name="'+name+'" value="'+i+'"><span>'+esc(t)+'</span></label>'}).join('')}
+function build(){
+  $('qs').innerHTML=D.QS.map(function(q,k){return '<div class="q"><p class="t"><span class="n">'+(k+1)+'</span>'+esc(q[1])+'</p>'+radios(q[0],q[2])+'<button type="button" class="clr" data-n="'+q[0]+'">選びなおす（解除）</button></div>'}).join('');
+  $('cond').innerHTML=checks('cond',D.COND);
+  $('expl').innerHTML=radios('expl',D.EXPL);
+  $('role').innerHTML=radios('role',D.ROLE);
+  $('cons').innerHTML=radios('cons',D.CONS);
+}
+function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?Number(e.value):null}
+function vals(n){return Array.prototype.map.call(document.querySelectorAll('input[name="'+n+'"]:checked'),function(e){return Number(e.value)})}
+function newId(){var a=new Uint8Array(8);(window.crypto||window.msCrypto).getRandomValues(a);return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+var SUBID=newId();
+document.addEventListener('change',function(e){
+  if(e.target.type==='radio'){document.querySelectorAll('input[name="'+e.target.name+'"]').forEach(function(r){r.parentNode.classList.toggle('on',r.checked)})}
+  if(e.target.type==='checkbox'){e.target.parentNode.classList.toggle('on',e.target.checked)}
+});
+document.addEventListener('click',function(e){
+  var n=e.target.getAttribute&&e.target.getAttribute('data-n');
+  if(n){document.querySelectorAll('input[name="'+n+'"]').forEach(function(r){r.checked=false;r.parentNode.classList.remove('on')})}
+});
+function payload(){
+  var p={action:'submit',id:SUBID,hp:$('hp').value,elapsed:Date.now()-START,
+    cond:vals('cond'),c6:$('c6').value,c7:$('c7').value,c8:$('c8').value,
+    expl:val('expl'),role:val('role'),cons:val('cons')};
+  D.QS.forEach(function(q){p[q[0]]=val(q[0])});
+  return p;
+}
+function anyAnswer(p){
+  if(p.cond.length||p.c6.trim()||p.c7.trim()||p.c8.trim()||p.expl!==null||p.role!==null)return true;
+  return D.QS.some(function(q){return p[q[0]]!==null});
+}
+$('f').addEventListener('submit',function(ev){
+  ev.preventDefault(); if(BUSY)return;
+  $('err').textContent='';
+  var p=payload();
+  if(!anyAnswer(p)){$('err').textContent='どれか一つでも、答えてから送信してください。';return}
+  var cfg=window.NBR_PUBLIC||{};
+  if(!cfg.GAS_URL){$('err').textContent='送信先の設定（config.js の GAS_URL）が、まだ入っていません。';return}
+  BUSY=true;$('go').disabled=true;$('go').textContent='送信中…';
+  fetch(cfg.GAS_URL,{method:'POST',body:JSON.stringify(p)})
+   .then(function(r){return r.json()})
+   .then(function(j){
+     if(!j.ok)throw new Error(j.error||'送信できませんでした');
+     $('f').style.display='none';$('done').style.display='block';window.scrollTo(0,0);
+   })
+   .catch(function(e){$('err').textContent='送信できませんでした。通信を確認して、もう一度押してください。（'+(e.message||e)+'）'})
+   .then(function(){BUSY=false;$('go').disabled=false;$('go').textContent='送信する'});
+});
+$('again').addEventListener('click',function(){
+  $('f').reset();document.querySelectorAll('.opt.on').forEach(function(x){x.classList.remove('on')});
+  SUBID=newId();START=Date.now();$('done').style.display='none';$('f').style.display='block';window.scrollTo(0,0);
+});
+build();
+</script></body></html>
