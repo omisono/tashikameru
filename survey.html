@@ -42,6 +42,7 @@ a{color:var(--acc)}
 .opt input{margin-top:.35em;width:20px;height:20px;flex:none;accent-color:var(--acc)}
 .opt.on{background:var(--acc2)}
 textarea{width:100%;min-height:110px;font:inherit;font-size:1rem;line-height:1.7;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.qf{text-align:center;margin:4px 0 8px}.qf img{width:100%;max-width:300px;height:auto;border-radius:10px;border:1px solid var(--line)}
 .hint{color:var(--sub);font-size:.9rem;line-height:1.7;margin:.2em 0 .6em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #err{color:#b91c1c;font-weight:700;margin:10px 0;min-height:1.4em}
@@ -101,8 +102,10 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function radios(name,arr){return arr.map(function(t,i){return '<label class="opt"><input type="radio" name="'+name+'" value="'+i+'"><span>'+esc(t)+'</span></label>'}).join('')}
 function checks(name,arr){return arr.map(function(t,i){return '<label class="opt"><input type="checkbox" name="'+name+'" value="'+i+'"><span>'+esc(t)+'</span></label>'}).join('')}
+var QIMG={q1:[2,'図2：触れる前で止めて、その位置を保つ'],q2:[4,'図4：軽さを保って止める。止める時も、押し込まない'],q3:[5,'図5：皮膚に円をイメージする'],q4:[5,'図5：皮膚に円をイメージする'],q5:[6,'図6：もう一度確かめて、感じたことを記録する']};
+function qimg(k){var m=QIMG[k];return m?'<div class="qf"><img src="img/step'+m[0]+'.jpg" alt="'+esc(m[1])+'" width="300" loading="lazy"></div>':''}
 function build(){
-  $('qs').innerHTML=D.QS.map(function(q,k){return '<div class="q"><p class="t"><span class="n">'+(k+1)+'</span>'+esc(q[1])+'</p>'+radios(q[0],q[2])+'<button type="button" class="clr" data-n="'+q[0]+'">選びなおす（解除）</button></div>'}).join('');
+  $('qs').innerHTML=D.QS.map(function(q,k){return '<div class="q"><p class="t"><span class="n">'+(k+1)+'</span>'+esc(q[1])+'</p>'+qimg(q[0])+radios(q[0],q[2])+'<button type="button" class="clr" data-n="'+q[0]+'">選びなおす（解除）</button></div>'}).join('');
   $('cond').innerHTML=checks('cond',D.COND);
   $('expl').innerHTML=radios('expl',D.EXPL);
   $('role').innerHTML=radios('role',D.ROLE);
