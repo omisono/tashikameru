@@ -35,85 +35,134 @@ th{background:var(--acc2)}td:first-child{white-space:nowrap;font-weight:700}
 .fix .btn{padding:11px 26px;font-size:1rem}
 footer{color:var(--sub);font-size:.85rem;margin-top:40px;line-height:1.8}
 a{color:var(--acc)}
+
+.steps{list-style:none;counter-reset:s;padding:0;margin:.6em 0}
+.steps>li{counter-increment:s;margin:0 0 18px;padding:0}
+.steps>li>p{margin:0 0 8px;padding-left:2.1em;position:relative}
+.steps>li>p::before{content:counter(s);position:absolute;left:0;top:.28em;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-size:.85rem;font-weight:700}
+@media(prefers-color-scheme:dark){.steps>li>p::before{color:#06210f}}
+.fig{margin:6px 0 0;text-align:center}
+.fig img{width:100%;max-width:440px;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:0 auto}
+sup a{text-decoration:none;font-size:.8em}
+.refs{font-size:.88rem;line-height:1.8;padding-left:1.6em;color:var(--sub)}
+.refs li{margin:.4em 0}
+.org{color:var(--sub);font-size:.95rem;margin:0}
+.sp{margin-top:1.4em}
 </style></head><body><div class="wrap">
 
-<p class="lead">御薗治療院　御薗　／　オンラインでの共同観察</p>
+<p class="org">御薗治療院｜オンラインでの共同観察</p>
 <h1>確かめ続ける触診<br>――触れる前から始めてみる</h1>
 
-<p>右手の指を、左手の甲にそっと近づける。<br>まだ触れていないところで止める。そこから、ごく軽く触れる。そして、その軽さを保ってみる。</p>
+<p>右手の指を、左手の甲にそっと近づける。<br>まだ触れていないところで止める。<br>そこから、ごく軽く触れる。<br>そして、その軽さを保ってみる。</p>
 <p>やっていることは、これだけです。</p>
-<p>ところが、試してみると、止めたつもりでも指が動く。軽く触れていたはずが、いつの間にか圧が強くなる。イメージを加えると、触れ方まで変わることもあるかもしれません。</p>
-<p>私がオンラインで伝えたいのは、こうした一つ一つを確かめる触診です。</p>
-<p>見る、手を伸ばす、止める、触れる。その過程には、位置を捉え、動きを準備し、予測と実際の感覚を使って調整する脳の働きがあります。触れる前から、すでにさまざまな情報のやり取りが始まっています。</p>
+<p>ただ、その一つ一つをゆっくり確かめてみると、自分がどのように手を動かし、止め、触れていたのかに気づくことがあります。</p>
+<p>私がオンラインで伝えたいのは、この「確かめ続ける触診」です。</p>
+<p>まずは、ご自分の手で試してみてください。今のところ何も分からなくても、そこから始められます。</p>
 
 <div class="cta"><a class="btn" href="#try">まず、試してみる</a></div>
 
-<h2>目的</h2>
-<p>熟練者には一瞬でできることも、その途中を分けてみれば、観察や比較の積み重ねがあります。私は、その途中をできるだけ言葉にして、皆さんが実際に試せる形にしたいと考えています。</p>
-<p>最初は、自分の左手に右手で軽く触れる、一つの練習から始めます。触れる前、触れた瞬間、触れた状態を保っている時を比べる。さらに、身体の周囲に円をイメージして、その前後で何を感じたかを確かめます。</p>
-
-<h2 id="try">一つの練習</h2>
-<div class="card try">
-<ol>
-<li>右手の指を、左手の甲にそっと近づけます。</li>
-<li>まだ触れていないところで、止めます。</li>
-<li>そこから、ごく軽く触れます。</li>
-<li>その軽さを、保ってみます。</li>
-<li>身体の周囲に、円をイメージします。円の大きさや描き方は、ご自分で決めて構いません。</li>
-<li>イメージの前と後で、何を感じたかを比べます。</li>
-<li>同じ手順で、もう一度試して、比べてみます。</li>
+<h2 id="try">まず、一つの練習から</h2>
+<p>左手を、机や膝の上などに楽に置いてください。</p>
+<ol class="steps">
+<li><p>右手の指を、左手の甲の一か所に向けて、ゆっくり近づけます。</p><div class="fig"><img src="img/step1.jpg" alt="図1：右手の指を、左手の甲へゆっくり、そっと近づける" width="503" loading="lazy"></div></li>
+<li><p>まだ触れていないところで止め、少しの間、その位置を保ちます。</p><div class="fig"><img src="img/step2.jpg" alt="図2：触れる前で止めて、その位置を保つ" width="503" loading="lazy"></div></li>
+<li><p>そこから、ごく軽く触れます。</p><div class="fig"><img src="img/step3.jpg" alt="図3：そっと、ごく軽く触れる" width="503" loading="lazy"></div></li>
+<li><p>接触の軽さを保ちながら、指先だけでなく、肩や手首、自分の呼吸にも注意を向けます。</p><div class="fig"><img src="img/step4.jpg" alt="図4：軽さを保って止める。止める時も、押し込まない" width="503" loading="lazy"></div></li>
+<li><p>そのまま、身体の周囲に円をイメージします。指で実際に円を描くのではなく、頭の中で思い描きます。</p><div class="fig"><img src="img/step5.jpg" alt="図5：皮膚に円をイメージする（12→3、3→6、6→9、9→12。各区切りで止める）" width="503" loading="lazy"></div></li>
+<li><p>いったん円のイメージを外し、その前後で、触れ方や感じ方に何か違いがあったかを比べます。</p></li>
+<li><p>同じ手順でもう一度試し、最初の時と比べます。</p><div class="fig"><img src="img/step6.jpg" alt="図6：もう一度確かめて、感じたことをそのまま記録する" width="503" loading="lazy"></div></li>
 </ol>
-<p style="margin:.6em 0 0;font-size:.92rem">どうやったか、何を感じたかは、アンケートに書いてください。</p>
-</div>
-<div class="note">ご自分の手で、無理のない範囲で試してください。痛みや強い違和感があるときは、やめてください。この練習は、診断や治療の代わりではありません。</div>
+<p>円の大きさや向き、たどり方は、最初はご自分で決めて構いません。ただし、比べ直す時は、同じ円を、同じようにイメージしてください。</p>
+<p>途中で変えたことがあれば、それも記録してください。</p>
+<div class="note">痛みや強い違和感がある時は中止し、無理のない範囲で行ってください。この練習は、触れ方と感じ方を観察するためのもので、診断や治療の代わりではありません。</div>
 
-<h2>条件をそろえる</h2>
-<p>ここで大切なのが、条件をそろえることです。</p>
-<p>触れる場所、圧、速さ、方向が毎回変わっていては、何によって感じ方が変わったのかが分かりにくくなります。まず、自分がどう触れているかに気づく。そのうえで、一つの条件を変えて比べます。</p>
+<h2>私が、この練習で伝えたいこと</h2>
+<p>触診は、手が触れた瞬間だけを取り出しても、十分には説明できないと私は考えています。</p>
+<p>見る。手を伸ばす。止める。触れる。軽さを保つ。<br>さらに、イメージを加え、前の感覚と比べる。</p>
+<p>熟練者が短い時間で行っていることも、その途中には、さまざまな観察や比較があります。私は、その途中を一つずつ言葉にし、皆さんが試せる形にしたいのです。</p>
+<div class="quote">触れる前から、何を確かめているのか。<br>触れた瞬間には、何が変わったのか。<br>その状態を保っている時、自分は何をしているのか。</div>
+<p>この過程を、参加した方それぞれの言葉で残していきたいと考えています。</p>
 
-<h2>感じたことを、その時の言葉で</h2>
-<p>感じたことを、その時の言葉で残します。</p>
-<div class="quote">「この方向では抵抗を強く感じた」<br>「イメージすると指に力が入った」<br>「違いは分からなかった」</div>
-<p>どれも、次に確かめるための記録です。</p>
-<p>「分からない」と答えた人も、比べ直していくうちに、圧を保つことが難しかったのか、イメージが途切れたのか、それとも今回は違いを感じなかったのか、少しずつ整理できるかもしれません。</p>
+<h2>条件をそろえることも、練習の一部</h2>
+<p>触れる場所、指の使い方、圧、速さ、方向が毎回変わっていては、何によって感じ方が変わったのかが分かりにくくなります。</p>
+<p>まずは、一人の中で比べられるように、条件をそろえます。</p>
+<div class="quote">同じところに、同じように近づける。<br>同じくらいの軽さで触れる。<br>同じイメージを、同じ順番で思い描く。</div>
+<p>そのうえで、一つの条件を変えてみる。変えたら、何を変えたのかも残します。</p>
+<p>そして、「同じ条件を保てたと思うか」と「感覚の違いが分かったか」を、分けて確かめます。</p>
+<p>違いを感じた時も、自分の触れ方に変化がなかったかを振り返る。分からなかった時も、どの段階をもう一度試したいかを考える。この確かめ直しも、触診の練習に含まれています。</p>
 
-<h2>拾い上げたいのは、予想外の言葉</h2>
-<p>私が特に拾い上げたいのは、予想していなかった言葉です。</p>
-<p>一人だけが違う感じ方をした。ほかの人とは逆だった。用意した選択肢には当てはまらなかった。そうした記述を、元の言葉で残したいのです。</p>
-<div class="quote">「なぜ、この人はそう感じたのだろう」<br>「どんな条件でもう一度確かめられるだろう」</div>
-<p>その疑問が、次の観察につながります。私自身の記憶や経験だけでは見つけにくい入口が、ほかの人の感覚から開けることもあると思います。</p>
-<p>集まった回答は、公開してよい範囲を確認し、匿名で紹介します。全体の傾向に加え、少数でも気になる言葉を取り上げ、皆さんと考えていきたいと思います。</p>
+<h2>「分からなかった」も、その時の記録です</h2>
+<p>ほかの人が分かったと言っているのに、自分には分からない。そんな時、落ち込む方もいると思います。</p>
+<p>でも、今は分からなかったのなら、そのまま書いてください。</p>
+<p>もう一度試すうちに、接触の軽さを保つことが難しかったのか、イメージが途中で途切れたのか、それとも今回は違いを感じなかったのか、少しずつ整理できるかもしれません。</p>
+<p>感じたこと、分からなかったこと、そして、どう確かめたか。その時点の記録があれば、あとから比べ直せます。</p>
+<p>何かを感じた時にも、「感じたこと」と「そこから考えたこと」を分けて残します。</p>
+<p>観察から仮説を立てる。そして、ほかの見方でも確かめてみる。その過程を大切にしたいのです。</p>
 
-<div class="cta"><a class="btn" href="survey.html">アンケートに答える（3分ほど）</a><p class="lead" style="margin-top:10px">お名前・連絡先は聞きません。答えたいところだけで大丈夫です。</p></div>
+<div class="cta"><a class="btn" href="survey.html">アンケートに答える（3分ほど）</a><p class="lead" style="margin-top:10px">お名前・連絡先は聞きません。答えたいところだけで大丈夫です。選択肢に当てはまらないことは、自由記述に、そのままの言葉で書いてください。</p></div>
 
-<h2>脳の働きから見ると</h2>
-<p>脳の解説は、次の流れにすると、体験と結びつけて説明できます。これは一般的な感覚・運動研究に基づく整理で、<b>今回の練習中の脳活動を直接測った結果ではありません</b>。各領域は並行して働きます。</p>
-<details><summary>体験の段階と、主に関わる場所・働き（表を開く）</summary>
+<h2>拾い上げたいのは、予想していなかった言葉</h2>
+<p>全体にどのような傾向があったかも、もちろん整理します。</p>
+<p>そのうえで、私が特に読みたいのは、少数の、予想していなかった記述です。</p>
+<div class="quote">一人だけが違う感じ方をした。<br>ほかの人とは逆だった。<br>用意した選択肢には、うまく当てはまらなかった。</div>
+<p>そうした言葉を、まとめる途中で消してしまいたくありません。</p>
+<div class="quote">「なぜ、この人はそう感じたのだろう」<br>「どのように触れ、何をイメージしていたのだろう」<br>「次は、どんな条件で確かめられるだろう」</div>
+<p>私自身、経験を重ねるほど、過去の記憶から早く見当がつくことがあります。同時に、その経験があるからこそ、ほかの入口が見えにくくなることもあると思います。</p>
+<p>だから、私とは違う感じ方をした人の言葉を読みたいのです。</p>
+<p>そこから、私一人では思いつかなかった見方や、新しい問いが生まれるかもしれません。</p>
+<p>回答は、公開してよい範囲を確認し、匿名で紹介します。私の考えを添える時にも、元の記述と解釈を分け、皆さんと一緒に確かめていきたいと思います。</p>
+
+<h2>触れる前から、脳と身体は働いている</h2>
+<p>目で位置を見る。手を伸ばす準備をする。動きながら、自分の手の位置や動きを感じる。触れたら、その接触の情報も受け取る。</p>
+<p>こうした過程には、脳と身体の、さまざまな働きが関わっています。</p>
+<p>次の表は、一般的な感覚・運動研究をもとにした、大まかな地図です。各領域は互いにやり取りしながら、並行して働きます。</p>
 <table>
-<tr><th>体験の段階</th><th>主に関わる場所と働き</th></tr>
-<tr><td>見る</td><td>網膜から、主に視床の外側膝状体を経て、後頭葉の一次視覚野へ情報が届く。</td></tr>
-<tr><td>手を伸ばす準備をする</td><td>後頭頂皮質や運動前野などが、目標に向かう手の動きや経路の準備に関わる。</td></tr>
-<tr><td>近づけながら調整する</td><td>視覚や自分の身体の感覚を利用して動きを修正する。小脳は、動かした結果を予測する制御に重要。</td></tr>
-<tr><td>止めて、保つ</td><td>運動皮質、脳幹、脊髄などが、腕や身体を支える働きに関わる。止まって見える時も、姿勢の制御は続く。</td></tr>
-<tr><td>触れた瞬間を感じる</td><td>皮膚の受容器からの情報が、末梢神経、脊髄、脳幹、視床などを通り、一次体性感覚野へ届く。</td></tr>
-<tr><td>イメージを加える</td><td>動作や触覚のイメージ研究では、頭頂葉、運動前野、体性感覚野などの関与が報告されている。今回の円の練習への応用は、確かめていく課題になる。</td></tr>
-<tr><td>さっきと比べる</td><td>体性感覚野、前頭前野、頭頂葉などが、直前の感覚の保持や比較、判断に関わる。</td></tr>
-<tr><td>言葉にする</td><td>感覚情報を言葉による回答へ結びつける過程が加わる。触覚で分かることと、言葉で答えられることが分かれる症例も報告されている。</td></tr>
-</table></details>
-<p>ここから、説明の軸を、<br><b>「予測しながら手を近づけ、戻ってくる感覚で調整し、触れた時の違いを比べて、確かめ直す」</b><br>と置けます。</p>
+<tr><th>体験の段階</th><th>主に関わる場所・働き</th></tr>
+<tr><td>見る</td><td>網膜から、主に視床の外側膝状体を経て、後頭葉の一次視覚野へ情報が届きます。<sup><a href="#r1">[1]</a></sup></td></tr>
+<tr><td>手を伸ばす準備をする</td><td>後頭頂皮質や運動前野などが、目標へ向かう手の動きや経路の準備に関わります。<sup><a href="#r2">[2]</a></sup></td></tr>
+<tr><td>近づけながら調整する</td><td>視覚や、自分の身体の位置・動きの感覚を使って調整します。小脳は、動きの結果を予測する制御に重要です。<sup><a href="#r3">[3]</a></sup></td></tr>
+<tr><td>止めて、保つ</td><td>運動皮質、脳幹、脊髄などが、腕や身体を支える働きに関わります。止まって見える時も、姿勢の制御は続きます。<sup><a href="#r4">[4]</a></sup></td></tr>
+<tr><td>触れた瞬間を感じる</td><td>皮膚の受容器からの情報が、末梢神経、脊髄、脳幹、視床などを通り、一次体性感覚野へ届きます。<sup><a href="#r5">[5]</a></sup></td></tr>
+<tr><td>イメージを加える</td><td>動作や触覚を想像する研究では、運動前野、頭頂葉、体性感覚野などの関与が報告されています。<sup><a href="#r6">[6]</a>,<a href="#r7">[7]</a></sup></td></tr>
+<tr><td>さっきと比べる</td><td>体性感覚野、前頭前野、頭頂葉などが、直前の感覚を保ち、比べ、判断する過程に関わります。<sup><a href="#r8">[8]</a></sup></td></tr>
+<tr><td>言葉にする</td><td>感覚の情報を、言葉による回答に結びつける過程が加わります。触覚で分かることと、言葉で答えられることが分かれる症例も報告されています。<sup><a href="#r9">[9]</a></sup></td></tr>
+</table>
+<p>これらは、今回の練習中の脳活動を直接測定した結果ではありません。練習で行っていることを考えるための、説明の手がかりです。</p>
+<p>私がこの練習を通じて伝えたいのは、</p>
+<p><b>「予測しながら手を近づけ、戻ってくる感覚で調整し、触れた時の違いを比べて、確かめ直す」</b></p>
+<p>という過程です。</p>
 
-<details><summary>医学論文では（手の動きの計画に関する研究）</summary>
-<p style="font-size:.93rem">目標に向かう手の動きは、通常、ハエを叩くときのように、まっすぐ行われます。しかし、絵を描いたり障害物を避けたりする際には、その軌道が非常に複雑になることもあります。運動計画の研究では、このような複雑な手の軌道を計画する神経機構が、直線的な動きと同じかどうかは、これまでほとんど無視されてきました。この研究では、遅延反応課題中の時間分解fMRIを用いて、ヒトの上頭頂小葉（SPL）と背側運動前野（PMd）における計画活動を調べました。その結果、軌道計画への両領域の関わり方は大きく異なっていました。PMdは直線的な軌道と複雑な軌道の両方を表現し、SPLは目標に向かってまっすぐな軌道だけを表現していました。後頭頂皮質は単純な直線的到達動作のみを表現し、複雑で計算負荷の高い到達動作の計画には背側運動前野が不可欠であることを示唆しています。</p>
-<p style="font-size:.85rem;color:var(--sub)">論文の要旨の日本語訳です。原文：<a href="https://www.nature.com/articles/s41598-019-39188-0" target="_blank" rel="noopener">Distinct contributions of human posterior parietal and dorsal premotor cortex to reach trajectory planning</a>（Scientific Reports, 2019）</p>
-</details>
+<h2>手を動かす「準備」を調べた研究</h2>
+<p>2019年の研究では、直線的な軌道と複雑な軌道を描く手の動きについて、準備中の脳活動を調べています。</p>
+<p>この課題では、背側運動前野には両方の軌道に関する活動が見られ、上頭頂小葉では、まっすぐな軌道に関する活動が見られました。手の動きを準備する際の関わり方が、領域によって異なることを示した研究です。<sup><a href="#r2">[2]</a></sup></p>
+<p>この研究を読むと、私には、触れる前の「準備」も観察してみよう、という問いが生まれます。今回の触診の練習そのものを調べた研究ではありませんが、動きの過程を考える手がかりになります。</p>
+<div class="card" style="font-size:.93rem;line-height:1.8">原著論文：<br><a href="https://www.nature.com/articles/s41598-019-39188-0" target="_blank" rel="noopener">Distinct contributions of human posterior parietal and dorsal premotor cortex to reach trajectory planning</a><br>Pilacinski A, Lindner A. Scientific Reports, 2019.</div>
 
-<h2>これから</h2>
-<p>読んだ人が「これなら自分でも試せそう」と手を動かす。そして「私は、こんなふうに感じた」と言葉を返してくれる。その言葉から、また新しい問いが生まれる。そういう、見方を持ち寄る場を作りたいのです。</p>
-<p>まずは一つの練習と、短いアンケートから。回答を見ながら説明を整え、練習を育てていきます。その過程が蓄積したら、脳の働き、練習の手順、参加者の声、臨床での観察を、一冊のKindleの本にまとめたいと考えています。</p>
+<h2>見方を持ち寄り、次の問いへ</h2>
+<p>私が作りたいのは、一人一人の観察を持ち寄れる場です。</p>
+<p>同じ練習をしても、気づくところや言葉の選び方は違います。その違いを読んで、もう一度自分の手で試してみる。</p>
+<div class="quote">「私は、こう感じた」<br>「その見方では、まだ確かめていなかった」<br>「次は、ここを比べてみよう」</div>
+<p>そのやり取りが続いていくことを願っています。</p>
+<p>まずは一つの練習と、短いアンケートから。回答を読みながら、説明や練習を整えていきます。</p>
+<p>その積み重ねを、いつか一冊のKindleの本にしたいと考えています。脳の働き、練習の手順、参加した方の言葉、臨床での観察をつなぎ、読んだ人が自分でも確かめたくなる本です。</p>
+<p>その最初の一歩として、今、ご自分が感じたことを聞かせてください。</p>
 
 <div class="cta"><a class="btn" href="survey.html">アンケートに答える</a></div>
 
-<footer>御薗治療院　御薗　／　この文章とアンケートは、公開しながら育てています。内容は、回答を見ながら更新します。</footer>
+<h2>参考資料</h2>
+<ol class="refs">
+<li id="r1">Neuroanatomy, Visual Pathway. StatPearls / NCBI Bookshelf.</li>
+<li id="r2">Distinct contributions of human posterior parietal and dorsal premotor cortex to reach trajectory planning. Pilacinski A, Lindner A. Scientific Reports. 2019.</li>
+<li id="r3">Cerebellar patients have intact feedback control that can be leveraged to improve reaching. Zimmet AM, et al. eLife. 2020.</li>
+<li id="r4">Motor Control Centers in the Brainstem: Upper Motor Neurons That Maintain Balance and Posture. Neuroscience / NCBI Bookshelf.</li>
+<li id="r5">The Major Afferent Pathway for Mechanosensory Information: The Dorsal Column–Medial Lemniscus System. Neuroscience / NCBI Bookshelf.</li>
+<li id="r6">Motor imagery of hand actions: Decoding the content of motor imagery from brain activity in frontal and parietal motor areas. Pilgramm S, et al. Human Brain Mapping. 2016.</li>
+<li id="r7">Imaging tactile imagery: changes in brain connectivity support perceptual grounding of mental images in primary sensory cortices. Schmidt TT, et al. NeuroImage. 2014.</li>
+<li id="r8">Neural correlates of vibrotactile working memory in the human brain. Preuschhof C, et al. Journal of Neuroscience. 2006.</li>
+<li id="r9">Case study: A selective tactile naming deficit for letters and numbers due to interhemispheric disconnection. 2021.</li>
+</ol>
+
+<footer>御薗治療院｜この文章とアンケートは、皆さんの回答を読みながら更新していきます。</footer>
 </div>
 <div class="fix"><a class="btn" href="survey.html">アンケートに答える</a></div>
 </body></html>
