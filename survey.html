@@ -33,54 +33,71 @@ th{background:var(--acc2)}td:first-child{white-space:nowrap;font-weight:700}
 footer{color:var(--sub);font-size:.85rem;margin-top:40px;line-height:1.8}
 a{color:var(--acc)}
 
-.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
-.q .t{font-weight:700;line-height:1.7;margin:0 0 6px}
-.q .n{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;font-size:.8rem;padding:0 9px;margin-right:6px}
-@media(prefers-color-scheme:dark){.q .n{color:#06210f}}
+.steps{list-style:none;counter-reset:s;padding:0;margin:.6em 0}
+.steps>li{counter-increment:s;margin:0 0 18px;padding:0}
+.steps>li>p{margin:0 0 8px;padding-left:2.1em;position:relative}
+.steps>li>p::before{content:counter(s);position:absolute;left:0;top:.28em;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-size:.85rem;font-weight:700}
+@media(prefers-color-scheme:dark){.steps>li>p::before{color:#06210f}}
+.fig{margin:6px 0 0;text-align:center}
+.fig img{width:100%;max-width:440px;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:0 auto}
+sup a{text-decoration:none;font-size:.8em}
+.refs{font-size:.88rem;line-height:1.8;padding-left:1.6em;color:var(--sub)}
+.refs li{margin:.4em 0}
+.org{color:var(--sub);font-size:.95rem;margin:0}
+.sp{margin-top:1.4em}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.q .t{font-weight:700;line-height:1.7;margin:0 0 8px;font-size:1rem}
+.grp h3{font-size:1.1rem;margin:1.8em 0 .3em;color:var(--acc)}
+.qf{text-align:center;margin:4px 0 6px}.qf img{width:100%;max-width:260px;height:auto;border-radius:10px;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:.95rem;line-height:1.4;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+@media(prefers-color-scheme:dark){.chip.on{color:#06210f}}
+.chip:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-radius:10px;cursor:pointer;line-height:1.6;font-size:1rem}
 .opt:hover{background:var(--acc2)}
 .opt input{margin-top:.35em;width:20px;height:20px;flex:none;accent-color:var(--acc)}
 .opt.on{background:var(--acc2)}
 textarea{width:100%;min-height:110px;font:inherit;font-size:1rem;line-height:1.7;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
-.qf{text-align:center;margin:4px 0 8px}.qf img{width:100%;max-width:300px;height:auto;border-radius:10px;border:1px solid var(--line)}
 .hint{color:var(--sub);font-size:.9rem;line-height:1.7;margin:.2em 0 .6em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #err{color:#b91c1c;font-weight:700;margin:10px 0;min-height:1.4em}
-.clr{font-size:.85rem;color:var(--sub);background:none;border:0;text-decoration:underline;cursor:pointer;padding:2px 8px}
+.clr{font-size:.82rem;color:var(--sub);background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px 2px 0}
 #done{display:none;text-align:center;padding:30px 0}
 </style></head><body><div class="wrap">
-<p class="lead"><a href="index.html">← 文章にもどる</a></p>
+<p class="lead"><a href="index.html">← 「やり方」のページにもどる</a></p>
 <h1>アンケート</h1>
-<p class="lead">練習を試したあとに、答えてください。<b>どの質問も、答えたいところだけで大丈夫です。</b>お名前・連絡先は聞きません。</p>
-<div class="note">練習をまだ試していない方は、先に<a href="index.html#try">「一つの練習」</a>を読んで、試してみてください。</div>
+<p class="lead">動画を見て、試したあとに答えてください。特別な知識や条件は入れず、ふだんの感じ方のまま、そのまま教えてください。<b>どの質問も、答えたいところだけで大丈夫です。</b>お名前・連絡先は聞きません。</p>
+<div class="note"><b>「感じなかった」「分からない」も、大切な回答です。</b>まだ試していない方は、先に<a href="index.html">「やり方」のページ</a>で試してみてください。</div>
 
 <form id="f" autocomplete="off" novalidate>
 <div class="hp"><label>この欄は空のままにしてください<input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
-
-<h2>1．練習について</h2>
 <div id="qs"></div>
 
-<h2>2．どう確かめましたか</h2>
-<div class="q"><p class="t">何を変えて、試しましたか。（いくつでも）</p><div id="cond"></div></div>
-<div class="q"><p class="t"><span class="n">6</span>何を感じ、どう確かめましたか。</p>
-<p class="hint">その時の言葉で、書いてください。<b>選択肢に当てはまらないことも、そのまま書いてください。</b></p>
-<textarea id="c6" maxlength="2000" placeholder="例：この方向では抵抗を強く感じた／イメージすると指に力が入った／違いは分からなかった"></textarea></div>
-<div class="q"><p class="t"><span class="n">7</span>予想していなかったこと、人とは違うかもしれないと思ったことが、あれば書いてください。</p>
+<div class="grp"><h3>全体を通して</h3>
+<div class="q"><p class="t">身体のどこで感じましたか。（いくつでも）</p><div class="chips" id="loc"></div></div>
+<div class="q"><p class="t">選択肢にないことや、書き残したいことを、そのまま書いてください。（任意）</p>
+<textarea id="c6" maxlength="2000" placeholder="例：触れる前に、手の甲が温かく感じた／イメージすると指先に力が入った／何も分からなかった"></textarea></div>
+<div class="q"><p class="t">途中で変えたこと、予想していなかったこと、人とは違うかもしれないと思ったことがあれば書いてください。（任意）</p>
 <textarea id="c7" maxlength="2000"></textarea></div>
+</div>
 
-<h2>3．説明について</h2>
-<div class="q"><p class="t"><span class="n">8</span>文章を読んだだけで、手順を試せましたか。</p><div id="expl"></div>
+<div class="grp"><h3>説明について</h3>
+<div class="q"><p class="t">動画と文章だけで、手順を試せましたか。</p><div id="expl"></div>
 <p class="hint" style="margin-top:10px">わかりにくかったところが、あれば書いてください。</p>
 <textarea id="c8" maxlength="2000" style="min-height:80px"></textarea></div>
+</div>
 
-<h2>4．あなたについて（任意）</h2>
-<div class="q"><p class="t">あてはまるものを、選んでください。</p><div id="role"></div></div>
+<div class="grp"><h3>あなたについて（任意）</h3>
+<div class="q"><p class="t">あてはまるものを、選んでください。</p><div id="role"></div></div></div>
 
-<h2>5．回答の紹介について</h2>
+<div class="grp"><h3>回答の紹介について</h3>
 <div class="q"><p class="t">いただいた文章（自由記述）を、紹介してもよいですか。</p>
 <p class="hint">全体の傾向のまとめや、今後の説明の改善、ページや、Kindleの本での紹介に使うことがあります。紹介するときは、お名前などは載せません。誤字の訂正や、個人が特定されそうな部分の削除をすることがあります。選ばなかった場合は「紹介しない」として扱います。</p>
 <div id="cons"></div></div>
-<div class="note">自由記述には、<b>患者さんなど、ほかの人のお名前や、個人が特定される情報は書かないでください。</b></div>
+<div class="note">自由記述には、<b>患者さんなど、ほかの人のお名前や、個人が特定される情報は書かないでください。</b></div></div>
 
 <div id="err" role="alert"></div>
 <div class="cta"><button type="submit" class="btn" id="go">送信する</button></div>
@@ -89,24 +106,33 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:1rem;line-height:1.7
 <div id="done">
 <h1 style="font-size:1.4rem">ありがとうございました</h1>
 <p>いただいた言葉は、次の問いを考える手がかりにします。</p>
-<p class="hint">条件を変えて、もう一度試したときは、もう一度送ってもらえると嬉しいです。</p>
+<p class="hint">もう一度試したときは、もう一度送ってもらえると嬉しいです。</p>
 <p><button class="btn sub" id="again" type="button">もう一度、答える</button></p>
-<p><a href="index.html">← 文章にもどる</a></p>
+<p><a href="index.html">← 「やり方」のページにもどる</a></p>
 </div>
 </div>
 <script src="config.js"></script>
 <script>
-var D={"QS": [["q1", "触れる直前で止め、位置を保てたと思いますか。", ["保てた", "動いた・触れた", "判断できない", "実施していない"]], ["q2", "軽く触れた状態で、接触の強さを保てたと思いますか。", ["保てた", "変わった", "判断できない", "実施していない"]], ["q3", "円をイメージすると、接触の強さはどうなりましたか。", ["同じだったと思う", "変わったと感じた", "判断できない", "実施していない"]], ["q4", "イメージの前後で、感じ方に違いがありましたか。", ["はっきりあった", "少しあった", "感じなかった", "判断できない", "実施していない"]], ["q5", "同じ手順で試し直すと、どうでしたか。", ["同じように感じた", "違った", "どちらも違いを感じなかった", "比較できない", "実施していない"]]], "COND": ["触れる場所", "圧（強さ）", "速さ", "方向", "イメージの内容（円の大きさ・描き方など）", "何も変えていない", "その他"], "EXPL": ["説明だけで、できた", "ほぼできた", "途中で迷った", "説明だけでは、できなかった"], "ROLE": ["施術者・医療従事者", "運動・身体の指導者", "一般の方", "その他", "答えない"], "CONS": ["匿名で、紹介してもよい", "紹介しないでほしい（集計にだけ使う）"]};
+var D={"ITEMS": [["s1", "右手の指を近づけている間、何か感じましたか。", "sense", 0], ["s2", "近づけている時と比べて、止めた時の感じ方に違いがありましたか。", "diff", 1], ["s3", "触れる前と比べて、触れた時の感じ方に違いがありましたか。", "diff", 2], ["s4a", "触れない時に止めた状態：何か感じましたか。", "sense", 3], ["s4b", "触れるか触れないかで止めた状態：何か感じましたか。", "sense", 3], ["s4c", "指が沈む程度で止めた状態：何か感じましたか。", "sense", 3], ["s5a", "12時から3時へ、止めた時：何か感じましたか。", "sense", 4], ["s5b", "3時から6時へ、止めた時：何か感じましたか。", "sense", 4], ["s5c", "6時から9時へ、止めた時：何か感じましたか。", "sense", 4], ["s5d", "9時から12時へ、止めた時：何か感じましたか。", "sense", 4], ["s6", "イメージする前・している間・外した後で、触れ方や感じ方に違いがありましたか。", "diff", 5], ["s7", "同じ手順でもう一度試すと、最初の時と比べてどうでしたか。", "same", 6]], "SECS": [["① ゆっくり近づける", 1], ["② 触れる前で止める", 2], ["③ ごく軽く触れる", 3], ["④ 止めて、その状態を維持する", 4], ["⑤ 円をイメージする", 5], ["⑥ イメージを外して、比べる", null], ["⑦ もう一度、確かめる", 6]], "SCALES": {"sense": ["はっきり感じた", "少し感じた", "感じなかった", "分からない", "実施していない"], "diff": ["はっきり違いがあった", "少し違いがあった", "違いはなかった", "分からない", "実施していない"], "same": ["同じように感じた", "違った", "どちらも違いを感じなかった", "比較できない", "実施していない"]}, "LOC": ["指先", "左手の甲", "右手（指以外）", "手首・腕", "肩", "首・頭", "胸・背中・お腹", "脚", "呼吸", "身体全体", "その他", "どこも感じなかった"], "EXPL": ["動画と文章だけで、できた", "ほぼできた", "途中で迷った", "できなかった"], "ROLE": ["施術者・医療従事者", "運動・身体の指導者", "一般の方", "その他", "答えない"], "CONS": ["匿名で、紹介してもよい", "紹介しない（集計にだけ使う）"]};
 var START=Date.now(), BUSY=false;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function radios(name,arr){return arr.map(function(t,i){return '<label class="opt"><input type="radio" name="'+name+'" value="'+i+'"><span>'+esc(t)+'</span></label>'}).join('')}
-function checks(name,arr){return arr.map(function(t,i){return '<label class="opt"><input type="checkbox" name="'+name+'" value="'+i+'"><span>'+esc(t)+'</span></label>'}).join('')}
-var QIMG={q1:[2,'図2：触れる前で止めて、その位置を保つ'],q2:[4,'図4：軽さを保って止める。止める時も、押し込まない'],q3:[5,'図5：皮膚に円をイメージする'],q4:[5,'図5：皮膚に円をイメージする'],q5:[6,'図6：もう一度確かめて、感じたことを記録する']};
-function qimg(k){var m=QIMG[k];return m?'<div class="qf"><img src="img/step'+m[0]+'.jpg" alt="'+esc(m[1])+'" width="300" loading="lazy"></div>':''}
+function chipsR(name,arr){return arr.map(function(t,i){return '<label class="chip"><input type="radio" name="'+name+'" value="'+i+'"><span>'+esc(t)+'</span></label>'}).join('')}
+function chipsC(name,arr){return arr.map(function(t,i){return '<label class="chip"><input type="checkbox" name="'+name+'" value="'+i+'"><span>'+esc(t)+'</span></label>'}).join('')}
 function build(){
-  $('qs').innerHTML=D.QS.map(function(q,k){return '<div class="q"><p class="t"><span class="n">'+(k+1)+'</span>'+esc(q[1])+'</p>'+qimg(q[0])+radios(q[0],q[2])+'<button type="button" class="clr" data-n="'+q[0]+'">選びなおす（解除）</button></div>'}).join('');
-  $('cond').innerHTML=checks('cond',D.COND);
+  var h='';
+  D.SECS.forEach(function(s,g){
+    h+='<div class="grp"><h3>'+esc(s[0])+'</h3>';
+    if(s[1])h+='<div class="qf"><img src="img/step'+s[1]+'.jpg" alt="'+esc(s[0])+'の図" width="260" loading="lazy"></div>';
+    D.ITEMS.forEach(function(it){
+      if(it[3]!==g)return;
+      h+='<div class="q"><p class="t">'+esc(it[1])+'</p><div class="chips">'+chipsR(it[0],D.SCALES[it[2]])+'</div><button type="button" class="clr" data-n="'+it[0]+'">選びなおす（解除）</button></div>';
+    });
+    h+='</div>';
+  });
+  $('qs').innerHTML=h;
+  $('loc').innerHTML=chipsC('loc',D.LOC);
   $('expl').innerHTML=radios('expl',D.EXPL);
   $('role').innerHTML=radios('role',D.ROLE);
   $('cons').innerHTML=radios('cons',D.CONS);
@@ -124,15 +150,13 @@ document.addEventListener('click',function(e){
   if(n){document.querySelectorAll('input[name="'+n+'"]').forEach(function(r){r.checked=false;r.parentNode.classList.remove('on')})}
 });
 function payload(){
-  var p={action:'submit',id:SUBID,hp:$('hp').value,elapsed:Date.now()-START,
-    cond:vals('cond'),c6:$('c6').value,c7:$('c7').value,c8:$('c8').value,
-    expl:val('expl'),role:val('role'),cons:val('cons')};
-  D.QS.forEach(function(q){p[q[0]]=val(q[0])});
-  return p;
+  var a={};D.ITEMS.forEach(function(it){a[it[0]]=val(it[0])});
+  return {action:'submit',id:SUBID,hp:$('hp').value,elapsed:Date.now()-START,a:a,loc:vals('loc'),
+    c6:$('c6').value,c7:$('c7').value,c8:$('c8').value,expl:val('expl'),role:val('role'),cons:val('cons'),ver:2};
 }
 function anyAnswer(p){
-  if(p.cond.length||p.c6.trim()||p.c7.trim()||p.c8.trim()||p.expl!==null||p.role!==null)return true;
-  return D.QS.some(function(q){return p[q[0]]!==null});
+  if(p.loc.length||p.c6.trim()||p.c7.trim()||p.c8.trim()||p.expl!==null||p.role!==null)return true;
+  return D.ITEMS.some(function(it){return p.a[it[0]]!==null});
 }
 $('f').addEventListener('submit',function(ev){
   ev.preventDefault(); if(BUSY)return;
@@ -152,7 +176,7 @@ $('f').addEventListener('submit',function(ev){
    .then(function(){BUSY=false;$('go').disabled=false;$('go').textContent='送信する'});
 });
 $('again').addEventListener('click',function(){
-  $('f').reset();document.querySelectorAll('.opt.on').forEach(function(x){x.classList.remove('on')});
+  $('f').reset();document.querySelectorAll('.on').forEach(function(x){x.classList.remove('on')});
   SUBID=newId();START=Date.now();$('done').style.display='none';$('f').style.display='block';window.scrollTo(0,0);
 });
 build();
